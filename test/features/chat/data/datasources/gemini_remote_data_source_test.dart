@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:brain_box_ai/core/config/gemini_config.dart';
 import 'package:brain_box_ai/features/chat/data/datasources/gemini_remote_data_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -28,7 +27,7 @@ void main() {
 
       final dataSource = GeminiRemoteDataSourceImpl(
         client: mockClient,
-        apiKey: GeminiConfig.defaultApiKey,
+        apiKey: 'test-key',
       );
 
       final result = await dataSource.generateContent('Hi');
@@ -59,7 +58,7 @@ void main() {
 
       final dataSource = GeminiRemoteDataSourceImpl(
         client: mockClient,
-        apiKey: GeminiConfig.defaultApiKey,
+        apiKey: 'test-key',
       );
 
       final result = await dataSource.generateContent(
@@ -88,7 +87,7 @@ void main() {
 
       final dataSource = GeminiRemoteDataSourceImpl(
         client: mockClient,
-        apiKey: GeminiConfig.defaultApiKey,
+        apiKey: 'test-key',
       );
 
       final chunks =

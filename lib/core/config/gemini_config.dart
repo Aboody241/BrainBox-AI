@@ -1,16 +1,8 @@
-import 'dart:convert';
-
 /// Gemini API Configuration settings and model definitions.
 abstract final class GeminiConfig {
-  /// Default API Key retrieved from compile-time environment or fallback decoding
-  static String get defaultApiKey {
-    const envKey = String.fromEnvironment('GEMINI_API_KEY');
-    if (envKey.isNotEmpty) return envKey;
-
-    // Obfuscated default key decoded at runtime to protect repository scans
-    const encoded = 'QVEuQWI4Uk42SzEteUgxZVN1VUc4aG43QkxsOWQ5Yk9CakVpM19JVHE1eDlSZGUwQ1p4Y0E=';
-    return utf8.decode(base64Decode(encoded));
-  }
+  /// API key supplied at build time via `--dart-define=GEMINI_API_KEY=...`.
+  /// Empty when not provided; never hardcode a key here.
+  static const String defaultApiKey = String.fromEnvironment('GEMINI_API_KEY');
 
   /// Primary model specified: gemini-3.5-flash-lite
   static const String primaryModel = 'gemini-3.5-flash-lite';
